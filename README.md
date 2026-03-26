@@ -10,7 +10,7 @@ Fake virus prank app made in HTML, CSS and JavaScript
 100% safe - just for fun!
 
 ## Live demo
-
+https://nhypen.github.io/fake_virus_js/
 
  ## AUTHOR
 nhypen
