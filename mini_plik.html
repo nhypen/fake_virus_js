@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Super Virus 😈</title>
+
+<style>
+body {
+    background-color: black;
+    color: red;
+    font-family: monospace;
+    text-align: center;
+    transition: 0.1s;
+}
+
+.blink {
+    animation: blink 0.1s infinite;
+}
+
+@keyframes blink {
+    0% { background-color: black; }
+    50% { background-color: darkred; }
+    100% { background-color: black; }
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 20px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Witaj Użytkowniku </h1>
+<button onclick="startVirus()">Kliknij mnie</button>
+
+<script>
+function startVirus() {
+
+    // blokada kliknięć
+    document.body.style.pointerEvents = "none";
+
+    let procent = 0;
+
+    let audio = new Audio();
+    audio.src = "https://actions.google.com/sounds/v1/alarms/beep_short.ogg";
+
+    document.body.classList.add("blink");
+
+    let interval = setInterval(() => {
+        procent++;
+
+        audio.currentTime = 0;
+        audio.play();
+
+        document.body.innerHTML = `
+        <h1>⚠️ SYSTEM HACKED ⚠️</h1>
+        <p>Wgrywanie wirusa... ${procent}%</p>
+        <p>Nie wyłączaj komputera...</p>
+        `;
+
+        if (procent >= 100) {
+            clearInterval(interval);
+
+            document.body.classList.remove("blink");
+
+            document.body.style.pointerEvents = "auto";
+
+            document.body.innerHTML = `
+            <h1 style="color:lime;">😂 ŻART!</h1>
+            <p>Nic się nie stało 😎</p>
+            <button onclick="location.reload()">Zagraj jeszcze raz</button>
+            `;
+        }
+
+    }, 60);
+}
+</script>
+
+</body>
+</html>
